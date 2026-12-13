@@ -5,12 +5,18 @@ import csv
 import json
 from pathlib import Path
 
-from src.llm.schema import TOPICS, validate_prediction
+from src.llm.schema import REVIEW_FIELDS, TOPICS, validate_prediction
 
 
 def read_reviews(path):
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        rows = list(csv.DictReader(stream))
+        reader = csv.DictReader(stream)
+        required_fields = set(REVIEW_FIELDS) - {"notes"}
+        missing_fields = required_fields.difference(reader.fieldnames or [])
+        if missing_fields:
+            missing = ", ".join(sorted(missing_fields))
+            raise ValueError(f"{path.name} is missing review columns: {missing}")
+        rows = list(reader)
     result = {}
     for row in rows:
         if not row["doc_id"] or row["doc_id"] in result:

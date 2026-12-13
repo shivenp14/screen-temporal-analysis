@@ -10,6 +10,8 @@ matplotlib.use("Agg")
 matplotlib.rcParams["svg.hashsalt"] = "screen-temporal-v1"
 import matplotlib.pyplot as plt
 
+from src.data import DEFAULT_RUN_DIR
+
 LABELS = ("Negative", "Neutral", "Positive")
 COLORS = ("#bd4a43", "#7b8794", "#287e70")
 
@@ -71,10 +73,15 @@ def run(dataset, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=Path("data/processed/screen/articles.jsonl"))
-    parser.add_argument("--output", type=Path, default=Path("results/temporal"))
+    parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN_DIR)
+    parser.add_argument("--dataset", type=Path)
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    run(args.dataset, args.output)
+    dataset = args.dataset or args.run_dir / "processed" / "articles.jsonl"
+    output = args.output or args.run_dir / "temporal"
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        parser.error(f"Choose an empty results folder: {output}")
+    run(dataset, output)
 
 
 if __name__ == "__main__":

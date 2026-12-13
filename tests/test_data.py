@@ -1,9 +1,27 @@
 import unittest
-from src.data.preprocess import assign_splits, cross_platform_conflicts, duplicate_groups, parse_date
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from src.data.preprocess import assign_splits, cross_platform_conflicts, duplicate_groups, parse_date, prepare
 from src.analysis.temporal import summarize
 
 
 class DataTests(unittest.TestCase):
+    def test_preprocess_refuses_to_overwrite_an_existing_manifest(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            public = root / "data"
+            public.mkdir()
+            manifest = public / "split_manifest.csv"
+            manifest.write_text("existing manifest\n", encoding="utf-8")
+            output = root / "processed"
+
+            with self.assertRaisesRegex(FileExistsError, "Choose an empty output directory"):
+                prepare(root / "source", root / "review.csv", output, public)
+
+            self.assertEqual(manifest.read_text(encoding="utf-8"), "existing manifest\n")
+            self.assertFalse(output.exists())
+
     def test_date_failure_is_missing_not_filename_year(self):
         self.assertIsNone(parse_date("not a date"))
         self.assertIsNone(parse_date(None))

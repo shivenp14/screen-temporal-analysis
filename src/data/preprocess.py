@@ -12,6 +12,7 @@ import subprocess
 import numpy as np
 from sklearn.model_selection import StratifiedGroupKFold
 
+from src.data import DEFAULT_RUN_DIR
 from src.llm.prepare_review import SOURCE_COMMIT, digest, write_csv
 from src.llm.schema import STANCE_LABELS
 
@@ -148,6 +149,10 @@ def assign_splits(rows, reserved_groups, seed=584):
 
 
 def prepare(source, review_manifest, output, public, seed=584):
+    for folder in (output, public):
+        if folder.exists() and (not folder.is_dir() or any(folder.iterdir())):
+            raise FileExistsError(f"Choose an empty output directory: {folder}")
+
     commit = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
     if commit != SOURCE_COMMIT or subprocess.check_output(
             ["git", "-C", str(source), "status", "--porcelain", "--", "Dataset"], text=True).strip():
@@ -245,12 +250,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path("data/raw/screen-source"))
     parser.add_argument("--review-manifest", type=Path, default=Path("annotations/review_manifest.csv"))
-    parser.add_argument("--output", type=Path, default=Path("data/processed/screen"))
-    parser.add_argument("--public", type=Path, default=Path("results/data"))
+    parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN_DIR)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--public", type=Path)
     args = parser.parse_args()
-    if args.output.exists() and any(args.output.iterdir()):
-        parser.error(f"Choose an empty processed-data folder: {args.output}")
-    print(json.dumps(prepare(args.source, args.review_manifest, args.output, args.public), indent=2))
+    output = args.output or args.run_dir / "processed"
+    public = args.public or args.run_dir / "data"
+    try:
+        result = prepare(args.source, args.review_manifest, output, public)
+    except FileExistsError as error:
+        parser.error(str(error))
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

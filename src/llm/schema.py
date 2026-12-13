@@ -1,5 +1,6 @@
 """Shared annotation vocabulary. Version 1 preserves the source stance labels."""
 
+REVIEW_FIELDS = ("doc_id", "reviewer", "relevance", "stance", "topics", "evidence", "confidence", "notes")
 STANCE_LABELS = ("Positive", "Negative", "Neutral", "Mixed")
 TOPICS = (
     "Anxiety", "Depression", "Suicide/Self-Harm", "Bullying/Cyberbullying",

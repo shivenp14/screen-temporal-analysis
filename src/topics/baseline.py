@@ -18,6 +18,7 @@ from sklearn.decomposition import NMF
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 from src.analysis.temporal import save_svg
+from src.data import DEFAULT_RUN_DIR
 from src.llm.prepare_review import SOURCE_COMMIT
 from src.llm.schema import TOPICS
 
@@ -137,14 +138,18 @@ def run(source, dataset, preprocessing, output, components=8):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path("data/raw/screen-source"))
-    parser.add_argument("--dataset", type=Path, default=Path("data/processed/screen/articles.jsonl"))
-    parser.add_argument("--preprocessing", type=Path, default=Path("results/data/preprocessing.json"))
-    parser.add_argument("--output", type=Path, default=Path("results/topics"))
+    parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN_DIR)
+    parser.add_argument("--dataset", type=Path)
+    parser.add_argument("--preprocessing", type=Path)
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--components", type=int, default=8)
     args = parser.parse_args()
-    if args.output.exists() and any(args.output.iterdir()):
-        parser.error("Choose an empty results folder")
-    result = run(args.source, args.dataset, args.preprocessing, args.output, args.components)
+    dataset = args.dataset or args.run_dir / "processed" / "articles.jsonl"
+    preprocessing = args.preprocessing or args.run_dir / "data" / "preprocessing.json"
+    output = args.output or args.run_dir / "topics"
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        parser.error(f"Choose an empty results folder: {output}")
+    result = run(args.source, dataset, preprocessing, output, args.components)
     print(json.dumps({"unique_training_texts": result["unique_training_texts"], "iterations": result["iterations"],
                       "components": result["components"], "keyword_counts": result["keyword_candidate_counts_not_prevalence"]}, indent=2))
 

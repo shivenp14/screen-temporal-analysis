@@ -19,6 +19,7 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 from sklearn.pipeline import Pipeline
 
 from src.analysis.temporal import save_svg
+from src.data import DEFAULT_RUN_DIR
 
 LABELS = ["Positive", "Negative", "Neutral"]
 CONFIG = {"max_features": 20000, "ngram_range": [1, 2], "min_df": 2,
@@ -147,17 +148,23 @@ def run(dataset, manifest, preprocessing, output, model_path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=Path("data/processed/screen/articles.jsonl"))
-    parser.add_argument("--manifest", type=Path, default=Path("results/data/split_manifest.csv"))
-    parser.add_argument("--preprocessing", type=Path, default=Path("results/data/preprocessing.json"))
-    parser.add_argument("--output", type=Path, default=Path("results/sentiment"))
-    parser.add_argument("--model", type=Path, default=Path("results/models/tfidf_logreg.joblib"))
+    parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN_DIR)
+    parser.add_argument("--dataset", type=Path)
+    parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--preprocessing", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--model", type=Path)
     args = parser.parse_args()
-    if args.output.exists() and any(args.output.iterdir()):
-        parser.error("Choose an empty results folder")
-    if args.model.exists():
-        parser.error("Choose a new model path")
-    result = run(args.dataset, args.manifest, args.preprocessing, args.output, args.model)
+    dataset = args.dataset or args.run_dir / "processed" / "articles.jsonl"
+    manifest = args.manifest or args.run_dir / "data" / "split_manifest.csv"
+    preprocessing = args.preprocessing or args.run_dir / "data" / "preprocessing.json"
+    output = args.output or args.run_dir / "sentiment"
+    model = args.model or args.run_dir / "models" / "tfidf_logreg.joblib"
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        parser.error(f"Choose an empty results folder: {output}")
+    if model.exists():
+        parser.error(f"Choose a new model path: {model}")
+    result = run(dataset, manifest, preprocessing, output, model)
     print(json.dumps(result["evaluations"], indent=2))
 
 

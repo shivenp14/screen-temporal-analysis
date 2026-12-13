@@ -58,18 +58,15 @@ descriptive analysis. The updated scores measure agreement with intermediate sou
 labels on a different split. Use the two midterm overlap examples as checks on grouping
 and keep the replacement test set out of model selection.
 
-To reproduce the comparison after obtaining the pinned dataset, use fresh output paths.
-The following commands keep the saved outputs available for comparison.
+After obtaining the pinned dataset, use the same run directory for each command.
+The default is the Git-ignored `data/processed/screen/run/`. To start another
+run, pass a fresh directory with `--run-dir`. Generated data, metrics, and trained
+models stay inside that directory.
 
 ```sh
 run_dir=$(mktemp -d)
-python -m src.data.preprocess --output "$run_dir/articles" --public "$run_dir/data"
-python -m src.sentiment.baseline \
-  --dataset "$run_dir/articles/articles.jsonl" \
-  --manifest "$run_dir/data/split_manifest.csv" \
-  --preprocessing "$run_dir/data/preprocessing.json" \
-  --output "$run_dir/sentiment" \
-  --model "$run_dir/tfidf_logreg.joblib"
+python -m src.data.preprocess --run-dir "$run_dir"
+python -m src.sentiment.baseline --run-dir "$run_dir"
 ```
 
 ## Team members
@@ -97,4 +94,4 @@ The source repository supplies two original news JSONL files and four CSV files 
 
 ## Topic exploration
 
-The released SCREEN CSVs do not include topic labels, so the current topic results are exploratory. To reproduce the training-only TF-IDF/NMF analysis and prepare the local review packet, use the commands in [Shiven's topic report](reports/midterm/shiven_topics.md). The packet contains 40 training articles and six separate practice articles; it has no completed annotations.
+The released SCREEN CSVs do not include topic labels, so the current topic results are exploratory. Run `python -m src.topics.baseline` for training-only TF-IDF/NMF analysis and `python -m src.topics.prepare_pilot` for the local review packet. Use the same `--run-dir` as preprocessing if you set one. The packet contains 40 training articles and six separate practice articles. Enter one reviewer name per sheet. If you already filled out a sheet from the old template, add a `reviewer` column with that name before scoring it.

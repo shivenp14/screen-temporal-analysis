@@ -5,10 +5,12 @@ import hashlib
 import json
 from pathlib import Path
 
+from src.data import DEFAULT_RUN_DIR
+from src.llm.schema import REVIEW_FIELDS
 from src.topics.baseline import keyword_cues
 
 SEED = 584
-REVIEW_FIELDS = ("doc_id", "platform", "relevance", "stance", "topics", "evidence", "confidence", "notes")
+TOPIC_REVIEW_FIELDS = ("doc_id", "platform", "reviewer", *REVIEW_FIELDS[2:])
 
 
 def _rank(seed, purpose, row):
@@ -68,7 +70,7 @@ def _write_articles(path, rows):
 
 def _write_sheet(path, rows):
     with path.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=REVIEW_FIELDS, lineterminator="\n")
+        writer = csv.DictWriter(stream, fieldnames=TOPIC_REVIEW_FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows({"doc_id": row["doc_id"], "platform": row["platform"]} for row in rows)
 
@@ -87,20 +89,23 @@ def prepare(dataset, output, seed=SEED):
                 "pilot_items": len(training), "practice_items": len(practice),
                 "source_dataset_sha256": hashlib.sha256(dataset.read_bytes()).hexdigest(),
                 "selection": "20 hash-ranked training groups plus 20 round-robin keyword-candidate groups; six separate hash-ranked practice groups",
-                "blind_review_fields": list(REVIEW_FIELDS)}
+                "blind_review_fields": list(TOPIC_REVIEW_FIELDS)}
     (output / "selection.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     return metadata
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=Path("data/processed/screen/articles.jsonl"))
-    parser.add_argument("--output", type=Path, default=Path("data/processed/review_topics_pilot"))
+    parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN_DIR)
+    parser.add_argument("--dataset", type=Path)
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--seed", type=int, default=SEED)
     args = parser.parse_args()
-    if args.output.exists() and any(args.output.iterdir()):
-        parser.error("Choose an empty local packet folder")
-    print(json.dumps(prepare(args.dataset, args.output, args.seed), indent=2))
+    dataset = args.dataset or args.run_dir / "processed" / "articles.jsonl"
+    output = args.output or args.run_dir / "topic_review"
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        parser.error(f"Choose an empty local packet folder: {output}")
+    print(json.dumps(prepare(dataset, output, args.seed), indent=2))
 
 
 if __name__ == "__main__":
