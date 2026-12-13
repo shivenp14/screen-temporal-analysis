@@ -19,6 +19,22 @@ from src.llm.schema import STANCE_LABELS
 JACCARD_THRESHOLD = 0.85
 CONTAINMENT_THRESHOLD = 0.90
 MIN_SHARED_SHINGLES = 100
+# Confirmed copies in the pinned SCREEN release (PR #5 review). Full IDs
+# identify source records even when the accepted table keeps a different copy.
+VERIFIED_STORY_PAIRS = (
+    (
+        "snapchat|173|Study finds young Aussies’ mental health steadily declined with rise of social media | PerthNow",
+        "snapchat|174|Study finds young Aussies’ mental health steadily declined with rise of social media | The West Australian",
+    ),
+    (
+        "snapchat|290|Canadian schools sue Meta, ByteDance and Snap over social media addiction",
+        "snapchat|291|Canadian Schools Sue Meta, ByteDance and Snap Over Social Media Addiction",
+    ),
+    (
+        "snapchat|458|New York Mayor sues social media firms for fueling youth mental health crisis",
+        "snapchat|372|New York Mayor sues social media firms for fueling youth mental health crisis",
+    ),
+)
 
 
 def read_csv(path):
@@ -59,8 +75,8 @@ def raw_records(source):
     return records
 
 
-def duplicate_groups(bodies, threshold=JACCARD_THRESHOLD):
-    """Group articles whose bodies share most of their wording."""
+def duplicate_groups(bodies, threshold=JACCARD_THRESHOLD, verified_pairs=()):
+    """Group similar article bodies and explicitly verified copies."""
     if not 0 < threshold <= 1:
         raise ValueError("Similarity threshold must be in (0, 1]")
     keys = sorted(bodies)
@@ -100,6 +116,10 @@ def duplicate_groups(bodies, threshold=JACCARD_THRESHOLD):
             left, right = find(key), find(other)
             parents[max(left, right)] = min(left, right)
             pairs += 1
+
+    for first, second in verified_pairs:
+        left, right = find(first), find(second)
+        parents[max(left, right)] = min(left, right)
 
     return {key: find(key) for key in keys}, pairs
 
@@ -198,7 +218,11 @@ def prepare(source, review_manifest, output, public, seed=584):
         review_hashes[review["doc_id"]] = text_hash
         bodies[text_hash] = original["body"]
 
-    groups, pairs = duplicate_groups(bodies)
+    verified_pairs = [
+        (digest(raw[first]["text"]), digest(raw[second]["text"]))
+        for first, second in VERIFIED_STORY_PAIRS
+    ]
+    groups, pairs = duplicate_groups(bodies, verified_pairs=verified_pairs)
     for row in records:
         row["duplicate_group"] = groups[row["text_sha256"]]
 
@@ -234,6 +258,10 @@ def prepare(source, review_manifest, output, public, seed=584):
                  "grouping": "connected components",
              },
              "diagnostic_review_groups": review_groups,
+             "verified_story_pairs": [
+                 {"doc_ids": list(doc_ids), "story_group": groups[first]}
+                 for doc_ids, (first, _) in zip(VERIFIED_STORY_PAIRS, verified_pairs)
+             ],
              "cross_platform_conflicts": conflicts,
              "splits": {s: {"rows": sum(r["split"] == s for r in records),
                               "labels": dict(Counter(r["sentiment_3class"] for r in records if r["split"] == s))}

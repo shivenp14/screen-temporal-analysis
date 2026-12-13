@@ -45,9 +45,12 @@ The [updated split and audit](results/story_level/data/preprocessing.json) and
 [sentiment results](results/story_level/sentiment/metrics.json) are stored alongside the
 midterm outputs. Compare article bodies using five-word sequences. Group a pair at
 0.85 Jaccard similarity or when at least 90% of the shorter body's sequences occur in
-the longer body, with at least 100 shared sequences for the containment rule. Connected
-articles stay in one split. The audit lists the story group for each diagnostic article
-and the original labels for each cross-platform conflict.
+the longer body, with at least 100 shared sequences for the containment rule. The
+pinned release also has three verified pairs of edited or truncated copies that
+the automatic rule misses. Group those pairs before splitting, using source IDs
+and article text without consulting model predictions. The audit lists these
+pairs, the story group for each diagnostic article, and the original labels
+for each cross-platform conflict. Connected articles stay in one split.
 
 The three exact-text conflicts cover the same EU inquiry into recommendation
 algorithms. In each pair, the source labels Snapchat Neutral and YouTube Negative,
