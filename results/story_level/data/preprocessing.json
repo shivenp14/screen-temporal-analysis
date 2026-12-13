@@ -1,0 +1,180 @@
+{
+  "dataset_scope": "accepted intermediate records only; not the final 1492-row corpus",
+  "source_commit": "246d3d365d5898f6fdf5240264215e49b082d743",
+  "seed": 584,
+  "input_rows": 932,
+  "retained_rows": 758,
+  "exclusions": {
+    "duplicate_same_platform_text": 174
+  },
+  "missing_dates": 0,
+  "date_min": "2024-01-01",
+  "date_max": "2024-12-31",
+  "unique_texts": 614,
+  "duplicate_groups": 364,
+  "near_duplicate_pairs_including_review": 1747,
+  "similarity": {
+    "text": "article body; full text if body is missing",
+    "token_shingle_size": 5,
+    "jaccard_threshold": 0.85,
+    "containment_threshold": 0.9,
+    "min_shared_shingles_for_containment": 100,
+    "grouping": "connected components"
+  },
+  "diagnostic_review_groups": {
+    "snapchat|245|Why Ontario school boards are suing social media platforms for causing an attention crisis": "2415091f6d547681fcb86908b49fe217b816c1b60f15ba6ae1709a4b2692c35b",
+    "youtube|789|Social Media's Grip on Teen Lives: A Deep Dive | Headlines": "a511c98dc843c5c1299fb4e47132804999c490a6cb7a66cd94090d8b0534c03c",
+    "youtube|806|YouTube\u2019s new feature for registered health professionals in India to reach people": "049eb59de2d340b41b7f0984de54fa77455c47662e4cc5c2785f9cf1e0ab1cb8",
+    "snapchat|175|Cleveland Clinic expert weighs in on surgeon general\u2019s call for social media warning labels | Ideastream Public Media": "ab8da910c540ba51d6b895d32f14956e0dc9dda91dd93ee87687fc8d63ff8ee2",
+    "snapchat|381|NYC sues social media apps, cites youth mental health crisis - CSMonitor.com": "0052c5858696d3b9189b0456d1238f1f9e6c53f7179511adabe606a9749efce0",
+    "snapchat|631|A group representing TikTok, Meta and X sues Ohio over new law limiting kids\u2019 use of social media - KX NEWS": "664892274bf03a7c17309234ba002bb3eac22a98985f011d03d369a6c0f844a6",
+    "youtube|1895|Breaking Barriers: Mother-Daughter Duo Champions Mental Wellness in the Black Community Through Viral YouTube Series": "b00846a28faa65d9964b3f2ff3de59985698fadd7e4840ce527716ee125f905b",
+    "youtube|980|EU requests information from YouTube, Snapchat, TikTok about recommendations - SWI swissinfo.ch": "9014227c33d44c3cb7a6ccfceb067d785a85058a56fb0f538769f5d3bab28546",
+    "snapchat|83|EU requests info from YouTube, Snapchat, TikTok on content algorithms - News | Khaleej Times": "001e4a7f5952ed1a388f83c1a3eadbaffccfd25f7ff99453ef2de57e80190248",
+    "snapchat|90|EU requests info from YouTube, Snapchat, TikTok on content algorithms - CNA": "001e4a7f5952ed1a388f83c1a3eadbaffccfd25f7ff99453ef2de57e80190248",
+    "youtube|1727|New York City sues social media platforms over youth mental health crisis - Boston News, Weather, Sports | WHDH 7News": "0158211fbac92cba57e3f2570f4dd94058100b8e878d818627c72a5e4c7f3642",
+    "youtube|1159|Social media bans could deny teenagers mental health help": "0f6bf7fc936325823f3e208ab61bdf8320cd9b20f69ba5fa87ac7fd24549e165",
+    "snapchat|229|Snapchat turns off default friends-ranking feature after parent concerns": "473773c7f82b725adcf5304b2a91ea071bdc9615f8341168587b05f9237b6063",
+    "youtube|1978|Social Media Impact on Mental Health: A Bristol Mother's Tale": "35f4e0ed27459930652f4f96684807d44835291c8ce7bfdb3a6a58add069d2a5",
+    "youtube|759|Nearly half of US teens are online \u2018constantly,\u2019 Pew report finds - myMotherLode.com": "0067bcb2373c1ae27cf79f3984dbed8cb16fed2cd8699a13c85937545acf9766",
+    "snapchat|230|Snapchat's new features raise concerns about impact on teens' mental health - ExBulletin": "e0a41622ad54e201eccc6b35e6c588a7d81371e069228a413cdfa42a734ea13b",
+    "snapchat|113|Mental health experts warn of social media's impact on teens": "02a337241e59d07c723191d28bb0ebc0f24152914b482bab1ba7f23b6e2315e9",
+    "youtube|1820|NYC sues social media giants for fueling youth mental health crisis": "0052c5858696d3b9189b0456d1238f1f9e6c53f7179511adabe606a9749efce0",
+    "snapchat|100|Snapchat pushes 'safer' platform image, but not everyone agrees - Digital Journal": "4295d6836cd1ee2dd05dd6a890d9ef796f3b905986bd9fcf4c52991ce6dc0fa6",
+    "youtube|1018|Arkansas sues YouTube over claims that the site is fueling a mental health crisis - KOB.com": "01f236a30d994cf77ea62e2dbee55ea954c3934121c1f5b77842c247843461b6",
+    "snapchat|213|Why students harmed by addictive social media need more than cellphone bans and surveillance": "25a1f7cc3b73729305aa73ec67d5a1a44e1b0abdb95e2049c77eb501ef3b723e",
+    "youtube|1362|More Than 2,300 Nonprofits, Brands and Influential Leaders to Activate for Fourth Annual Mental Health Action Day on Thursday, May 16": "0366805960f7fc881a8bf9d611211e145a5fa4c226e6ee80de4075d3536dc0b8",
+    "snapchat|12|Australia's Bold Move: Age Verification in Social Media | Technology": "12ca87869b1cfe7ee6b63590ddef20dab862da611138f563f4c8405651ad57b9",
+    "youtube|1284|Social media's affect on the mental health of teenagers | Boise State Public Radio": "7f0161ccffce99aba8b06ce7eb6781f2a3a645f5f5307c62e9664d9196b14de2",
+    "youtube|971|EU requests info from YouTube, Snapchat, TikTok on content algorithms - The Hindu": "001e4a7f5952ed1a388f83c1a3eadbaffccfd25f7ff99453ef2de57e80190248",
+    "snapchat|436|": "150c9adc847485466a020724eae3df72709584bf307fa43b576891a977dc3b53",
+    "youtube|1267|WATCH: \u201cSimone Biles Rising\u201d Trailer - Mix 94.1": "59cda2bd8d373b86d9f9c427e5a59bc2ab344a6c84aff04f3cc691e8a7aeea25",
+    "snapchat|33|Australian Senate begins debate on world-first social media ban for children under 16 - 104.5 WOKV": "29a5bd6de1bcc50269df6db34831d07443ebb5ab1c176ac645f919d6ad646b10",
+    "youtube|889|Tech giants face large fines if they ignore new safety rules \u2013 Irish watchdog": "40187c0d48203598299bc4ed864e615153b70e5e9c60660807a78567c4e3cee1",
+    "youtube|1908|Betterauds.com's New Venture: A YouTube Channel Tailored for Instrumental Music Fans": "a502cfa5826cf050a167d659aefcb2b0ed5b8adb1e768fca4895eaf35055e462",
+    "snapchat|222|Instagram's latest update helps protect teen users from 'sextortion' and scammers - here are 3 key changes parents need to know about | GoodtoKnow": "c0de6ee0aff53db35e26124837249d0b14f251f938485c642a06cab86d0e4154",
+    "youtube|1994|Targeting kids generates billions in ad revenue for social media | TodayHeadline": "286b5b00b0f4c8561ead266fc824214ae20c5e3c279946823d106ff75738265c",
+    "youtube|845|The Social Conundrum: Navigating the Social Media Impact on Youth | Headlines": "363c006dfe80bba68ff7b137839e0d822f9a9fde203ba4514672ebdb9b27bf45",
+    "youtube|990|EU requests info from YouTube, Snapchat, TikTok on content algorithms": "001e4a7f5952ed1a388f83c1a3eadbaffccfd25f7ff99453ef2de57e80190248",
+    "youtube|748|Nearly half of US teens are online \u2018constantly,\u2019 Pew report finds": "0067bcb2373c1ae27cf79f3984dbed8cb16fed2cd8699a13c85937545acf9766",
+    "snapchat|525|Tech companies sue Ohio over law on parental consent": "9d53545dca49ecad849bfabd10094ebed62bf85da21eb371d8cb4eb0fccc5b3c"
+  },
+  "verified_story_pairs": [
+    {
+      "doc_ids": [
+        "snapchat|173|Study finds young Aussies\u2019 mental health steadily declined with rise of social media | PerthNow",
+        "snapchat|174|Study finds young Aussies\u2019 mental health steadily declined with rise of social media | The West Australian"
+      ],
+      "story_group": "1927a053208b1cc5f602695e8f5275bcecd87a53fb7d60ba8c18371434f5e6cc"
+    },
+    {
+      "doc_ids": [
+        "snapchat|290|Canadian schools sue Meta, ByteDance and Snap over social media addiction",
+        "snapchat|291|Canadian Schools Sue Meta, ByteDance and Snap Over Social Media Addiction"
+      ],
+      "story_group": "e098b330ae110ea6947efaf079d94e3a55294071643199ce5bc34d84cdb5f498"
+    },
+    {
+      "doc_ids": [
+        "snapchat|458|New York Mayor sues social media firms for fueling youth mental health crisis",
+        "snapchat|372|New York Mayor sues social media firms for fueling youth mental health crisis"
+      ],
+      "story_group": "62f27e5f53e9af246efcd11a062e0caf9852517123bda48060952a8140939cf4"
+    }
+  ],
+  "cross_platform_conflicts": [
+    {
+      "story_group": "86506748a9bb7d1d6be405577ccab3c508fd9f7a0195d24f38ccb51cac41519c",
+      "records": [
+        {
+          "doc_id": "snapchat|88|YouTube, Snapchat, TikTok ordered to disclose algorithm parameters to EU",
+          "platform": "snapchat",
+          "stance_4class": "Neutral"
+        },
+        {
+          "doc_id": "youtube|987|YouTube, Snapchat, TikTok ordered to disclose algorithm parameters to EU",
+          "platform": "youtube",
+          "stance_4class": "Negative"
+        }
+      ]
+    },
+    {
+      "story_group": "001e4a7f5952ed1a388f83c1a3eadbaffccfd25f7ff99453ef2de57e80190248",
+      "records": [
+        {
+          "doc_id": "snapchat|81|EU requests info from YouTube, Snapchat, TikTok on content algorithms - News | Khaleej Times",
+          "platform": "snapchat",
+          "stance_4class": "Neutral"
+        },
+        {
+          "doc_id": "youtube|974|EU requests info from YouTube, Snapchat, TikTok on content algorithms - News | Khaleej Times",
+          "platform": "youtube",
+          "stance_4class": "Negative"
+        }
+      ]
+    },
+    {
+      "story_group": "001e4a7f5952ed1a388f83c1a3eadbaffccfd25f7ff99453ef2de57e80190248",
+      "records": [
+        {
+          "doc_id": "snapchat|87|EU demands information from YouTube, Snapchat, TikTok on content algorithms",
+          "platform": "snapchat",
+          "stance_4class": "Neutral"
+        },
+        {
+          "doc_id": "youtube|986|EU demands information from YouTube, Snapchat, TikTok on content algorithms",
+          "platform": "youtube",
+          "stance_4class": "Negative"
+        }
+      ]
+    }
+  ],
+  "splits": {
+    "train": {
+      "rows": 310,
+      "labels": {
+        "Negative": 237,
+        "Neutral": 42,
+        "Positive": 31
+      }
+    },
+    "validation": {
+      "rows": 104,
+      "labels": {
+        "Neutral": 14,
+        "Negative": 79,
+        "Positive": 11
+      }
+    },
+    "test": {
+      "rows": 105,
+      "labels": {
+        "Neutral": 15,
+        "Negative": 79,
+        "Positive": 11
+      }
+    },
+    "review_reserved": {
+      "rows": 239,
+      "labels": {
+        "Neutral": 75,
+        "Negative": 147,
+        "Positive": 17
+      }
+    }
+  },
+  "platform_labels": {
+    "youtube": {
+      "Negative": 285,
+      "Positive": 70,
+      "Neutral": 62
+    },
+    "snapchat": {
+      "Negative": 257,
+      "Neutral": 84
+    }
+  },
+  "dataset_sha256": "7d629f0dcb9956ae217195310ed1432ece0eaaabd1d49c04b927ebc0c29d0a00",
+  "split_manifest_sha256": "1b397d043ac084e8fa0a78b1c5ae86c5162f718da379d1c5e8cc9500913a822b",
+  "review_manifest_sha256": "83bda0c07628187745efd7b96ec1761763b1a9c3181189100290d4623f9a4522"
+}

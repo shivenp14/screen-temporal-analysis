@@ -39,6 +39,39 @@ the [release audit](results/metrics/release_audit.json) before constructing trai
 
 The sentiment baseline and temporal summaries are available under `results/`. Human review, live LLM evaluation, and supervised topic scores remain pending. Run the project checks with `python -m unittest discover -s tests -v`.
 
+## Story-level sentiment evaluation
+
+The [updated split and audit](results/story_level/data/preprocessing.json) and
+[sentiment results](results/story_level/sentiment/metrics.json) are stored alongside the
+midterm outputs. Compare article bodies using five-word sequences. Group a pair at
+0.85 Jaccard similarity or when at least 90% of the shorter body's sequences occur in
+the longer body, with at least 100 shared sequences for the containment rule. The
+pinned release also has three verified pairs of edited or truncated copies that
+the automatic rule misses. Group those pairs before splitting, using source IDs
+and article text without consulting model predictions. The audit lists these
+pairs, the story group for each diagnostic article, and the original labels
+for each cross-platform conflict. Connected articles stay in one split.
+
+The three exact-text conflicts cover the same EU inquiry into recommendation
+algorithms. In each pair, the source labels Snapchat Neutral and YouTube Negative,
+while the article discusses the platforms together. Keep the source labels and reserve
+the affected story groups from training, validation, and test, along with groups
+linked to the diagnostic packet. This leaves the records available for review and
+descriptive analysis. The updated scores measure agreement with intermediate source
+labels on a different split. Use the two midterm overlap examples as checks on grouping
+and keep the replacement test set out of model selection.
+
+After obtaining the pinned dataset, use the same run directory for each command.
+The default is the Git-ignored `data/processed/screen/run/`. To start another
+run, pass a fresh directory with `--run-dir`. Generated data, metrics, and trained
+models stay inside that directory.
+
+```sh
+run_dir=$(mktemp -d)
+python -m src.data.preprocess --run-dir "$run_dir"
+python -m src.sentiment.baseline --run-dir "$run_dir"
+```
+
 ## Team members
 
 - Collin Vo
@@ -64,4 +97,4 @@ The source repository supplies two original news JSONL files and four CSV files 
 
 ## Topic exploration
 
-The released SCREEN CSVs do not include topic labels, so the current topic results are exploratory. To reproduce the training-only TF-IDF/NMF analysis and prepare the local review packet, use the commands in [Shiven's topic report](reports/midterm/shiven_topics.md). The packet contains 40 training articles and six separate practice articles; it has no completed annotations.
+The released SCREEN CSVs do not include topic labels, so the current topic results are exploratory. Run `python -m src.topics.baseline` for training-only TF-IDF/NMF analysis and `python -m src.topics.prepare_pilot` for the local review packet. Use the same `--run-dir` as preprocessing if you set one. The packet contains 40 training articles and six separate practice articles. Enter one reviewer name per sheet. If you already filled out a sheet from the old template, add a `reviewer` column with that name before scoring it.

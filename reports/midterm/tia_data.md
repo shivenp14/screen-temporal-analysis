@@ -12,7 +12,7 @@ python -m src.analysis.temporal
 python -m unittest discover -s tests -v
 ```
 
-Preprocessing writes full article records under ignored `data/processed/screen/`. Its public outputs are `results/data/preprocessing.json`, `split_manifest.csv`, and `excluded_records.csv`. The command refreshes those generated public summaries, allowing reproduction in a fresh clone that already contains the committed summaries. It refuses to overwrite a nonempty processed-data folder; for a second run use a new `--output` path and optionally a new `--public` path. Temporal summaries and SVG figures are written to `results/temporal/`.
+The saved midterm preprocessing and temporal outputs are in `results/data/` and `results/temporal/`. The commands above use the current story-grouping rules and write to the ignored `data/processed/screen/run/`. For a new run, pass the same fresh `--run-dir` to both commands.
 
 ## Data decisions
 

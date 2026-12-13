@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import subprocess
 
+from src.llm.schema import REVIEW_FIELDS
+
 SOURCE_COMMIT = "246d3d365d5898f6fdf5240264215e49b082d743"
 FILES = ("High Confidence Relevant.csv", "Recovered Relevant Articles Doccano.csv",
          "Relevance Ambiguous.csv", "Stance Ambiguous.csv")
@@ -113,9 +115,8 @@ def prepare(source, output, seed=584):
     write_csv(output / "manifest.csv", manifest, list(manifest[0]))
     write_csv(output / "reference_private.csv", reference, list(reference[0]))
     (output / "articles.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in packet), encoding="utf-8")
-    fields = ["doc_id", "reviewer", "relevance", "stance", "topics", "evidence", "confidence", "notes"]
     for reviewer in ("reviewer_1", "reviewer_2"):
-        write_csv(output / f"{reviewer}.csv", [{"doc_id": r["doc_id"]} for r in packet], fields)
+        write_csv(output / f"{reviewer}.csv", [{"doc_id": r["doc_id"]} for r in packet], REVIEW_FIELDS)
     audit["review_subset"] = {"size": len(packet), "platforms": dict(Counter(r["platform"] for r in packet)),
                               "strata_available": {" / ".join(k): len(v) for k, v in sorted(strata.items())},
                               "status": "pending independent human review"}

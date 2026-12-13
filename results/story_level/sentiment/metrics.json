@@ -1,0 +1,769 @@
+{
+  "scope": "agreement with intermediate source labels, not independent human-gold accuracy",
+  "run_utc": "2026-12-13T21:30:46.611854+00:00",
+  "config": {
+    "max_features": 20000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "sublinear_tf": true,
+    "stop_words": null,
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 2000,
+    "solver": "lbfgs",
+    "seed": 584
+  },
+  "dataset_sha256": "7d629f0dcb9956ae217195310ed1432ece0eaaabd1d49c04b927ebc0c29d0a00",
+  "split_manifest_sha256": "1b397d043ac084e8fa0a78b1c5ae86c5162f718da379d1c5e8cc9500913a822b",
+  "source_commit": "246d3d365d5898f6fdf5240264215e49b082d743",
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "training_n": 310,
+  "training_labels": {
+    "Negative": 237,
+    "Neutral": 42,
+    "Positive": 31
+  },
+  "vocabulary_size": {
+    "text_only": 20000,
+    "platform_aware": 20000
+  },
+  "iterations": {
+    "text_only": [
+      16
+    ],
+    "platform_aware": [
+      16
+    ]
+  },
+  "platform_feature": "A platform_<name> token is prepended to each text for the platform-aware model.",
+  "evaluations": {
+    "validation": {
+      "majority": {
+        "n": 104,
+        "accuracy": 0.7596153846153846,
+        "macro_precision": 0.2532051282051282,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.2877959927140255,
+        "per_class": {
+          "Positive": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 11.0
+          },
+          "Negative": {
+            "precision": 0.7596153846153846,
+            "recall": 1.0,
+            "f1-score": 0.8633879781420765,
+            "support": 79.0
+          },
+          "Neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 14.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            79,
+            0
+          ],
+          [
+            0,
+            14,
+            0
+          ]
+        ],
+        "label_order": [
+          "Positive",
+          "Negative",
+          "Neutral"
+        ]
+      },
+      "text_only": {
+        "overall": {
+          "n": 104,
+          "accuracy": 0.8269230769230769,
+          "macro_precision": 0.7505446623093682,
+          "macro_recall": 0.6695983341552961,
+          "macro_f1": 0.6896268184693232,
+          "per_class": {
+            "Positive": {
+              "precision": 0.8333333333333334,
+              "recall": 0.45454545454545453,
+              "f1-score": 0.5882352941176471,
+              "support": 11.0
+            },
+            "Negative": {
+              "precision": 0.8888888888888888,
+              "recall": 0.9113924050632911,
+              "f1-score": 0.9,
+              "support": 79.0
+            },
+            "Neutral": {
+              "precision": 0.5294117647058824,
+              "recall": 0.6428571428571429,
+              "f1-score": 0.5806451612903226,
+              "support": 14.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              5,
+              4,
+              2
+            ],
+            [
+              1,
+              72,
+              6
+            ],
+            [
+              0,
+              5,
+              9
+            ]
+          ],
+          "label_order": [
+            "Positive",
+            "Negative",
+            "Neutral"
+          ]
+        },
+        "by_platform": {
+          "youtube": {
+            "n": 64,
+            "accuracy": 0.75,
+            "macro_precision": 0.7056980056980057,
+            "macro_recall": 0.6383368569415081,
+            "macro_f1": 0.6502945051538402,
+            "per_class": {
+              "Positive": {
+                "precision": 0.8333333333333334,
+                "recall": 0.45454545454545453,
+                "f1-score": 0.5882352941176471,
+                "support": 11.0
+              },
+              "Negative": {
+                "precision": 0.8222222222222222,
+                "recall": 0.8604651162790697,
+                "f1-score": 0.8409090909090909,
+                "support": 43.0
+              },
+              "Neutral": {
+                "precision": 0.46153846153846156,
+                "recall": 0.6,
+                "f1-score": 0.5217391304347826,
+                "support": 10.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                5,
+                4,
+                2
+              ],
+              [
+                1,
+                37,
+                5
+              ],
+              [
+                0,
+                4,
+                6
+              ]
+            ],
+            "label_order": [
+              "Positive",
+              "Negative",
+              "Neutral"
+            ]
+          },
+          "snapchat": {
+            "n": 40,
+            "accuracy": 0.95,
+            "macro_precision": 0.5740740740740741,
+            "macro_recall": 0.5740740740740741,
+            "macro_f1": 0.5740740740740741,
+            "per_class": {
+              "Positive": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 0.0
+              },
+              "Negative": {
+                "precision": 0.9722222222222222,
+                "recall": 0.9722222222222222,
+                "f1-score": 0.9722222222222222,
+                "support": 36.0
+              },
+              "Neutral": {
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1-score": 0.75,
+                "support": 4.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                35,
+                1
+              ],
+              [
+                0,
+                1,
+                3
+              ]
+            ],
+            "label_order": [
+              "Positive",
+              "Negative",
+              "Neutral"
+            ]
+          }
+        }
+      },
+      "platform_aware": {
+        "overall": {
+          "n": 104,
+          "accuracy": 0.8269230769230769,
+          "macro_precision": 0.7505446623093682,
+          "macro_recall": 0.6695983341552961,
+          "macro_f1": 0.6896268184693232,
+          "per_class": {
+            "Positive": {
+              "precision": 0.8333333333333334,
+              "recall": 0.45454545454545453,
+              "f1-score": 0.5882352941176471,
+              "support": 11.0
+            },
+            "Negative": {
+              "precision": 0.8888888888888888,
+              "recall": 0.9113924050632911,
+              "f1-score": 0.9,
+              "support": 79.0
+            },
+            "Neutral": {
+              "precision": 0.5294117647058824,
+              "recall": 0.6428571428571429,
+              "f1-score": 0.5806451612903226,
+              "support": 14.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              5,
+              4,
+              2
+            ],
+            [
+              1,
+              72,
+              6
+            ],
+            [
+              0,
+              5,
+              9
+            ]
+          ],
+          "label_order": [
+            "Positive",
+            "Negative",
+            "Neutral"
+          ]
+        },
+        "by_platform": {
+          "youtube": {
+            "n": 64,
+            "accuracy": 0.75,
+            "macro_precision": 0.7056980056980057,
+            "macro_recall": 0.6383368569415081,
+            "macro_f1": 0.6502945051538402,
+            "per_class": {
+              "Positive": {
+                "precision": 0.8333333333333334,
+                "recall": 0.45454545454545453,
+                "f1-score": 0.5882352941176471,
+                "support": 11.0
+              },
+              "Negative": {
+                "precision": 0.8222222222222222,
+                "recall": 0.8604651162790697,
+                "f1-score": 0.8409090909090909,
+                "support": 43.0
+              },
+              "Neutral": {
+                "precision": 0.46153846153846156,
+                "recall": 0.6,
+                "f1-score": 0.5217391304347826,
+                "support": 10.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                5,
+                4,
+                2
+              ],
+              [
+                1,
+                37,
+                5
+              ],
+              [
+                0,
+                4,
+                6
+              ]
+            ],
+            "label_order": [
+              "Positive",
+              "Negative",
+              "Neutral"
+            ]
+          },
+          "snapchat": {
+            "n": 40,
+            "accuracy": 0.95,
+            "macro_precision": 0.5740740740740741,
+            "macro_recall": 0.5740740740740741,
+            "macro_f1": 0.5740740740740741,
+            "per_class": {
+              "Positive": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 0.0
+              },
+              "Negative": {
+                "precision": 0.9722222222222222,
+                "recall": 0.9722222222222222,
+                "f1-score": 0.9722222222222222,
+                "support": 36.0
+              },
+              "Neutral": {
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1-score": 0.75,
+                "support": 4.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                35,
+                1
+              ],
+              [
+                0,
+                1,
+                3
+              ]
+            ],
+            "label_order": [
+              "Positive",
+              "Negative",
+              "Neutral"
+            ]
+          }
+        }
+      }
+    },
+    "test": {
+      "majority": {
+        "n": 105,
+        "accuracy": 0.7523809523809524,
+        "macro_precision": 0.2507936507936508,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.286231884057971,
+        "per_class": {
+          "Positive": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 11.0
+          },
+          "Negative": {
+            "precision": 0.7523809523809524,
+            "recall": 1.0,
+            "f1-score": 0.8586956521739131,
+            "support": 79.0
+          },
+          "Neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 15.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            79,
+            0
+          ],
+          [
+            0,
+            15,
+            0
+          ]
+        ],
+        "label_order": [
+          "Positive",
+          "Negative",
+          "Neutral"
+        ]
+      },
+      "text_only": {
+        "overall": {
+          "n": 105,
+          "accuracy": 0.8285714285714286,
+          "macro_precision": 0.74228255404726,
+          "macro_recall": 0.737782892213272,
+          "macro_f1": 0.7387081690425639,
+          "per_class": {
+            "Positive": {
+              "precision": 0.8,
+              "recall": 0.7272727272727273,
+              "f1-score": 0.7619047619047619,
+              "support": 11.0
+            },
+            "Negative": {
+              "precision": 0.8974358974358975,
+              "recall": 0.8860759493670886,
+              "f1-score": 0.89171974522293,
+              "support": 79.0
+            },
+            "Neutral": {
+              "precision": 0.5294117647058824,
+              "recall": 0.6,
+              "f1-score": 0.5625,
+              "support": 15.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              8,
+              2,
+              1
+            ],
+            [
+              2,
+              70,
+              7
+            ],
+            [
+              0,
+              6,
+              9
+            ]
+          ],
+          "label_order": [
+            "Positive",
+            "Negative",
+            "Neutral"
+          ]
+        },
+        "by_platform": {
+          "youtube": {
+            "n": 60,
+            "accuracy": 0.8333333333333334,
+            "macro_precision": 0.7526648599819333,
+            "macro_recall": 0.7741702741702742,
+            "macro_f1": 0.7594903423216676,
+            "per_class": {
+              "Positive": {
+                "precision": 0.8,
+                "recall": 0.7272727272727273,
+                "f1-score": 0.7619047619047619,
+                "support": 11.0
+              },
+              "Negative": {
+                "precision": 0.9024390243902439,
+                "recall": 0.8809523809523809,
+                "f1-score": 0.891566265060241,
+                "support": 42.0
+              },
+              "Neutral": {
+                "precision": 0.5555555555555556,
+                "recall": 0.7142857142857143,
+                "f1-score": 0.625,
+                "support": 7.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                8,
+                2,
+                1
+              ],
+              [
+                2,
+                37,
+                3
+              ],
+              [
+                0,
+                2,
+                5
+              ]
+            ],
+            "label_order": [
+              "Positive",
+              "Negative",
+              "Neutral"
+            ]
+          },
+          "snapchat": {
+            "n": 45,
+            "accuracy": 0.8222222222222222,
+            "macro_precision": 0.46396396396396394,
+            "macro_recall": 0.46396396396396394,
+            "macro_f1": 0.46396396396396394,
+            "per_class": {
+              "Positive": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 0.0
+              },
+              "Negative": {
+                "precision": 0.8918918918918919,
+                "recall": 0.8918918918918919,
+                "f1-score": 0.8918918918918919,
+                "support": 37.0
+              },
+              "Neutral": {
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1-score": 0.5,
+                "support": 8.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                33,
+                4
+              ],
+              [
+                0,
+                4,
+                4
+              ]
+            ],
+            "label_order": [
+              "Positive",
+              "Negative",
+              "Neutral"
+            ]
+          }
+        }
+      },
+      "platform_aware": {
+        "overall": {
+          "n": 105,
+          "accuracy": 0.8476190476190476,
+          "macro_precision": 0.7636460761460762,
+          "macro_recall": 0.7723053317990027,
+          "macro_f1": 0.7677618593994184,
+          "per_class": {
+            "Positive": {
+              "precision": 0.8181818181818182,
+              "recall": 0.8181818181818182,
+              "f1-score": 0.8181818181818182,
+              "support": 11.0
+            },
+            "Negative": {
+              "precision": 0.9102564102564102,
+              "recall": 0.8987341772151899,
+              "f1-score": 0.9044585987261147,
+              "support": 79.0
+            },
+            "Neutral": {
+              "precision": 0.5625,
+              "recall": 0.6,
+              "f1-score": 0.5806451612903226,
+              "support": 15.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              9,
+              1,
+              1
+            ],
+            [
+              2,
+              71,
+              6
+            ],
+            [
+              0,
+              6,
+              9
+            ]
+          ],
+          "label_order": [
+            "Positive",
+            "Negative",
+            "Neutral"
+          ]
+        },
+        "by_platform": {
+          "youtube": {
+            "n": 60,
+            "accuracy": 0.85,
+            "macro_precision": 0.7662457912457912,
+            "macro_recall": 0.8044733044733046,
+            "macro_f1": 0.7818736141906873,
+            "per_class": {
+              "Positive": {
+                "precision": 0.8181818181818182,
+                "recall": 0.8181818181818182,
+                "f1-score": 0.8181818181818182,
+                "support": 11.0
+              },
+              "Negative": {
+                "precision": 0.925,
+                "recall": 0.8809523809523809,
+                "f1-score": 0.9024390243902439,
+                "support": 42.0
+              },
+              "Neutral": {
+                "precision": 0.5555555555555556,
+                "recall": 0.7142857142857143,
+                "f1-score": 0.625,
+                "support": 7.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                9,
+                1,
+                1
+              ],
+              [
+                2,
+                37,
+                3
+              ],
+              [
+                0,
+                2,
+                5
+              ]
+            ],
+            "label_order": [
+              "Positive",
+              "Negative",
+              "Neutral"
+            ]
+          },
+          "snapchat": {
+            "n": 45,
+            "accuracy": 0.8444444444444444,
+            "macro_precision": 0.48872180451127817,
+            "macro_recall": 0.47297297297297297,
+            "macro_f1": 0.48,
+            "per_class": {
+              "Positive": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 0.0
+              },
+              "Negative": {
+                "precision": 0.8947368421052632,
+                "recall": 0.918918918918919,
+                "f1-score": 0.9066666666666666,
+                "support": 37.0
+              },
+              "Neutral": {
+                "precision": 0.5714285714285714,
+                "recall": 0.5,
+                "f1-score": 0.5333333333333333,
+                "support": 8.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                34,
+                3
+              ],
+              [
+                0,
+                4,
+                4
+              ]
+            ],
+            "label_order": [
+              "Positive",
+              "Negative",
+              "Neutral"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "platform_aware_test_error_counts": {
+    "Neutral -> Negative": 6,
+    "Negative -> Neutral": 6,
+    "Negative -> Positive": 2,
+    "Positive -> Neutral": 1,
+    "Positive -> Negative": 1
+  },
+  "platform_aware_illustrative_test_error_ids": [
+    "snapchat|11|Australia bans social media for under the age of 16 years, enforcing strict age verification - GG2",
+    "snapchat|228|Snapchat is walking back a friend ranking feature after reports of teen anxiety",
+    "snapchat|24|Hooked, Harmed, and Sleepless: How Social Media is Stealing Indian Teens' Mental Health | Times Now",
+    "snapchat|513|The Impact of Social Media on Adolescent Mental Health",
+    "snapchat|76|EU requests info from YouTube, Snapchat, TikTok on content algorithms"
+  ]
+}
