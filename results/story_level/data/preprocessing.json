@@ -11,7 +11,7 @@
   "date_min": "2024-01-01",
   "date_max": "2024-12-31",
   "unique_texts": 614,
-  "duplicate_groups": 367,
+  "duplicate_groups": 364,
   "near_duplicate_pairs_including_review": 1747,
   "similarity": {
     "text": "article body; full text if body is missing",
@@ -59,6 +59,29 @@
     "youtube|748|Nearly half of US teens are online \u2018constantly,\u2019 Pew report finds": "0067bcb2373c1ae27cf79f3984dbed8cb16fed2cd8699a13c85937545acf9766",
     "snapchat|525|Tech companies sue Ohio over law on parental consent": "9d53545dca49ecad849bfabd10094ebed62bf85da21eb371d8cb4eb0fccc5b3c"
   },
+  "verified_story_pairs": [
+    {
+      "doc_ids": [
+        "snapchat|173|Study finds young Aussies\u2019 mental health steadily declined with rise of social media | PerthNow",
+        "snapchat|174|Study finds young Aussies\u2019 mental health steadily declined with rise of social media | The West Australian"
+      ],
+      "story_group": "1927a053208b1cc5f602695e8f5275bcecd87a53fb7d60ba8c18371434f5e6cc"
+    },
+    {
+      "doc_ids": [
+        "snapchat|290|Canadian schools sue Meta, ByteDance and Snap over social media addiction",
+        "snapchat|291|Canadian Schools Sue Meta, ByteDance and Snap Over Social Media Addiction"
+      ],
+      "story_group": "e098b330ae110ea6947efaf079d94e3a55294071643199ce5bc34d84cdb5f498"
+    },
+    {
+      "doc_ids": [
+        "snapchat|458|New York Mayor sues social media firms for fueling youth mental health crisis",
+        "snapchat|372|New York Mayor sues social media firms for fueling youth mental health crisis"
+      ],
+      "story_group": "62f27e5f53e9af246efcd11a062e0caf9852517123bda48060952a8140939cf4"
+    }
+  ],
   "cross_platform_conflicts": [
     {
       "story_group": "86506748a9bb7d1d6be405577ccab3c508fd9f7a0195d24f38ccb51cac41519c",
@@ -108,11 +131,11 @@
   ],
   "splits": {
     "train": {
-      "rows": 311,
+      "rows": 310,
       "labels": {
         "Negative": 237,
         "Neutral": 42,
-        "Positive": 32
+        "Positive": 31
       }
     },
     "validation": {
@@ -124,11 +147,11 @@
       }
     },
     "test": {
-      "rows": 104,
+      "rows": 105,
       "labels": {
         "Neutral": 15,
         "Negative": 79,
-        "Positive": 10
+        "Positive": 11
       }
     },
     "review_reserved": {
@@ -151,7 +174,7 @@
       "Neutral": 84
     }
   },
-  "dataset_sha256": "19f11fe4e6830d3487545905024d108f23c660911c9d446f0617742b63a7afe9",
-  "split_manifest_sha256": "72672e56f2608036a84554d2d72abeb341c882f12bd190fb69c3c8dcd5a1a951",
+  "dataset_sha256": "7d629f0dcb9956ae217195310ed1432ece0eaaabd1d49c04b927ebc0c29d0a00",
+  "split_manifest_sha256": "1b397d043ac084e8fa0a78b1c5ae86c5162f718da379d1c5e8cc9500913a822b",
   "review_manifest_sha256": "83bda0c07628187745efd7b96ec1761763b1a9c3181189100290d4623f9a4522"
 }

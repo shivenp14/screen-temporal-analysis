@@ -65,6 +65,19 @@ class DataTests(unittest.TestCase):
         self.assertEqual([row["stance_4class"] for row in conflicts[0]["records"]],
                          ["Negative", "Neutral"])
 
+    def test_verified_excerpt_joins_the_full_story_group(self):
+        lead = " ".join(f"word{i}" for i in range(60))
+        full = lead + " " + " ".join(f"extra{i}" for i in range(140))
+        bodies = {
+            "full": full,
+            "wire": full + " more words",
+            "excerpt": lead + " please subscribe to continue reading",
+            "other": lead + " " + " ".join(f"report{i}" for i in range(140)),
+        }
+        groups, _ = duplicate_groups(bodies, verified_pairs=[("full", "excerpt")])
+        self.assertEqual(groups["excerpt"], groups["wire"])
+        self.assertNotEqual(groups["other"], groups["wire"])
+
     def test_group_reservation_and_partition_exclusivity(self):
         rows = [{"duplicate_group": f"{label}-{i}", "sentiment_3class": label}
                 for label in ("Positive", "Negative", "Neutral") for i in range(30)]
