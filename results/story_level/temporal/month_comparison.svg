@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660">
+<rect width="1200" height="660" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#24303d">
+<text x="600" y="30" font-size="21" text-anchor="middle">Monthly source sentiment: article versions vs. earliest story per platform</text>
+<text x="600" y="51" font-size="13" text-anchor="middle">Accepted intermediate SCREEN labels; Mixed mapped to Neutral; all splits included</text>
+<line x1="420" y1="73" x2="442" y2="73" stroke="#bd4a43"/>
+<text x="448" y="77" font-size="12" text-anchor="start">Negative</text>
+<line x1="550" y1="73" x2="572" y2="73" stroke="#7b8794"/>
+<text x="578" y="77" font-size="12" text-anchor="start">Neutral</text>
+<line x1="680" y1="73" x2="702" y2="73" stroke="#287e70"/>
+<text x="708" y="77" font-size="12" text-anchor="start">Positive</text>
+<text x="313" y="103" font-size="15" text-anchor="middle">Youtube | Article versions</text>
+<line x1="63" y1="286" x2="563" y2="286" stroke="#d7dce1"/>
+<text x="55" y="290" font-size="11" text-anchor="end">0%</text>
+<line x1="63" y1="243" x2="563" y2="243" stroke="#d7dce1"/>
+<text x="55" y="247" font-size="11" text-anchor="end">25%</text>
+<line x1="63" y1="201" x2="563" y2="201" stroke="#d7dce1"/>
+<text x="55" y="205" font-size="11" text-anchor="end">50%</text>
+<line x1="63" y1="158" x2="563" y2="158" stroke="#d7dce1"/>
+<text x="55" y="162" font-size="11" text-anchor="end">75%</text>
+<line x1="63" y1="116" x2="563" y2="116" stroke="#d7dce1"/>
+<text x="55" y="120" font-size="11" text-anchor="end">100%</text>
+<text x="63" y="303" font-size="11" text-anchor="middle">01</text>
+<text x="63" y="318" font-size="10" text-anchor="middle">32</text>
+<text x="108" y="303" font-size="11" text-anchor="middle">02</text>
+<text x="108" y="318" font-size="10" text-anchor="middle">129</text>
+<text x="153" y="303" font-size="11" text-anchor="middle">03</text>
+<text x="153" y="318" font-size="10" text-anchor="middle">20</text>
+<text x="199" y="303" font-size="11" text-anchor="middle">04</text>
+<text x="199" y="318" font-size="10" text-anchor="middle">18</text>
+<text x="244" y="303" font-size="11" text-anchor="middle">05</text>
+<text x="244" y="318" font-size="10" text-anchor="middle">16</text>
+<text x="290" y="303" font-size="11" text-anchor="middle">06</text>
+<text x="290" y="318" font-size="10" text-anchor="middle">4</text>
+<text x="335" y="303" font-size="11" text-anchor="middle">07</text>
+<text x="335" y="318" font-size="10" text-anchor="middle">14</text>
+<text x="381" y="303" font-size="11" text-anchor="middle">08</text>
+<text x="381" y="318" font-size="10" text-anchor="middle">27</text>
+<text x="426" y="303" font-size="11" text-anchor="middle">09</text>
+<text x="426" y="318" font-size="10" text-anchor="middle">37</text>
+<text x="472" y="303" font-size="11" text-anchor="middle">10</text>
+<text x="472" y="318" font-size="10" text-anchor="middle">66</text>
+<text x="517" y="303" font-size="11" text-anchor="middle">11</text>
+<text x="517" y="318" font-size="10" text-anchor="middle">14</text>
+<text x="563" y="303" font-size="11" text-anchor="middle">12</text>
+<text x="563" y="318" font-size="10" text-anchor="middle">40</text>
+<text x="55" y="318" font-size="10" text-anchor="end">n:</text>
+<path d="M63,159 L108,132 L153,210 L199,201 L244,212 L290,201 L335,201 L381,217 L426,135 L472,173 L517,238 L563,210" fill="none" stroke="#bd4a43" stroke-width="2"/>
+<circle cx="63" cy="159" r="3" fill="#bd4a43"/>
+<circle cx="108" cy="132" r="3" fill="#bd4a43"/>
+<circle cx="153" cy="210" r="3" fill="#bd4a43"/>
+<circle cx="199" cy="201" r="3" fill="#bd4a43"/>
+<circle cx="244" cy="212" r="3" fill="#bd4a43"/>
+<circle cx="290" cy="201" r="3" fill="#bd4a43"/>
+<circle cx="335" cy="201" r="3" fill="#bd4a43"/>
+<circle cx="381" cy="217" r="3" fill="#bd4a43"/>
+<circle cx="426" cy="135" r="3" fill="#bd4a43"/>
+<circle cx="472" cy="173" r="3" fill="#bd4a43"/>
+<circle cx="517" cy="238" r="3" fill="#bd4a43"/>
+<circle cx="563" cy="210" r="3" fill="#bd4a43"/>
+<path d="M63,271 L108,280 L153,261 L199,277 L244,233 L290,244 L335,250 L381,205 L426,277 L472,250 L517,226 L563,257" fill="none" stroke="#7b8794" stroke-width="2"/>
+<circle cx="63" cy="271" r="3" fill="#7b8794"/>
+<circle cx="108" cy="280" r="3" fill="#7b8794"/>
+<circle cx="153" cy="261" r="3" fill="#7b8794"/>
+<circle cx="199" cy="277" r="3" fill="#7b8794"/>
+<circle cx="244" cy="233" r="3" fill="#7b8794"/>
+<circle cx="290" cy="244" r="3" fill="#7b8794"/>
+<circle cx="335" cy="250" r="3" fill="#7b8794"/>
+<circle cx="381" cy="205" r="3" fill="#7b8794"/>
+<circle cx="426" cy="277" r="3" fill="#7b8794"/>
+<circle cx="472" cy="250" r="3" fill="#7b8794"/>
+<circle cx="517" cy="226" r="3" fill="#7b8794"/>
+<circle cx="563" cy="257" r="3" fill="#7b8794"/>
+<path d="M63,260 L108,277 L153,218 L199,211 L244,244 L290,244 L335,238 L381,268 L426,277 L472,266 L517,226 L563,223" fill="none" stroke="#287e70" stroke-width="2"/>
+<circle cx="63" cy="260" r="3" fill="#287e70"/>
+<circle cx="108" cy="277" r="3" fill="#287e70"/>
+<circle cx="153" cy="218" r="3" fill="#287e70"/>
+<circle cx="199" cy="211" r="3" fill="#287e70"/>
+<circle cx="244" cy="244" r="3" fill="#287e70"/>
+<circle cx="290" cy="244" r="3" fill="#287e70"/>
+<circle cx="335" cy="238" r="3" fill="#287e70"/>
+<circle cx="381" cy="268" r="3" fill="#287e70"/>
+<circle cx="426" cy="277" r="3" fill="#287e70"/>
+<circle cx="472" cy="266" r="3" fill="#287e70"/>
+<circle cx="517" cy="226" r="3" fill="#287e70"/>
+<circle cx="563" cy="223" r="3" fill="#287e70"/>
+<text x="903" y="103" font-size="15" text-anchor="middle">Youtube | Earliest stories</text>
+<line x1="653" y1="286" x2="1153" y2="286" stroke="#d7dce1"/>
+<text x="645" y="290" font-size="11" text-anchor="end">0%</text>
+<line x1="653" y1="243" x2="1153" y2="243" stroke="#d7dce1"/>
+<text x="645" y="247" font-size="11" text-anchor="end">25%</text>
+<line x1="653" y1="201" x2="1153" y2="201" stroke="#d7dce1"/>
+<text x="645" y="205" font-size="11" text-anchor="end">50%</text>
+<line x1="653" y1="158" x2="1153" y2="158" stroke="#d7dce1"/>
+<text x="645" y="162" font-size="11" text-anchor="end">75%</text>
+<line x1="653" y1="116" x2="1153" y2="116" stroke="#d7dce1"/>
+<text x="645" y="120" font-size="11" text-anchor="end">100%</text>
+<text x="653" y="303" font-size="11" text-anchor="middle">01</text>
+<text x="653" y="318" font-size="10" text-anchor="middle">23</text>
+<text x="698" y="303" font-size="11" text-anchor="middle">02</text>
+<text x="698" y="318" font-size="10" text-anchor="middle">71</text>
+<text x="743" y="303" font-size="11" text-anchor="middle">03</text>
+<text x="743" y="318" font-size="10" text-anchor="middle">20</text>
+<text x="789" y="303" font-size="11" text-anchor="middle">04</text>
+<text x="789" y="318" font-size="10" text-anchor="middle">12</text>
+<text x="834" y="303" font-size="11" text-anchor="middle">05</text>
+<text x="834" y="318" font-size="10" text-anchor="middle">13</text>
+<text x="880" y="303" font-size="11" text-anchor="middle">06</text>
+<text x="880" y="318" font-size="10" text-anchor="middle">4</text>
+<text x="925" y="303" font-size="11" text-anchor="middle">07</text>
+<text x="925" y="318" font-size="10" text-anchor="middle">14</text>
+<text x="971" y="303" font-size="11" text-anchor="middle">08</text>
+<text x="971" y="318" font-size="10" text-anchor="middle">14</text>
+<text x="1016" y="303" font-size="11" text-anchor="middle">09</text>
+<text x="1016" y="318" font-size="10" text-anchor="middle">11</text>
+<text x="1062" y="303" font-size="11" text-anchor="middle">10</text>
+<text x="1062" y="318" font-size="10" text-anchor="middle">41</text>
+<text x="1107" y="303" font-size="11" text-anchor="middle">11</text>
+<text x="1107" y="318" font-size="10" text-anchor="middle">13</text>
+<text x="1153" y="303" font-size="11" text-anchor="middle">12</text>
+<text x="1153" y="318" font-size="10" text-anchor="middle">12</text>
+<text x="645" y="318" font-size="10" text-anchor="end">n:</text>
+<path d="M653,153 L698,140 L743,210 L789,216 L834,208 L880,201 L925,201 L971,177 L1016,163 L1062,187 L1107,234 L1153,230" fill="none" stroke="#bd4a43" stroke-width="2"/>
+<circle cx="653" cy="153" r="3" fill="#bd4a43"/>
+<circle cx="698" cy="140" r="3" fill="#bd4a43"/>
+<circle cx="743" cy="210" r="3" fill="#bd4a43"/>
+<circle cx="789" cy="216" r="3" fill="#bd4a43"/>
+<circle cx="834" cy="208" r="3" fill="#bd4a43"/>
+<circle cx="880" cy="201" r="3" fill="#bd4a43"/>
+<circle cx="925" cy="201" r="3" fill="#bd4a43"/>
+<circle cx="971" cy="177" r="3" fill="#bd4a43"/>
+<circle cx="1016" cy="163" r="3" fill="#bd4a43"/>
+<circle cx="1062" cy="187" r="3" fill="#bd4a43"/>
+<circle cx="1107" cy="234" r="3" fill="#bd4a43"/>
+<circle cx="1153" cy="230" r="3" fill="#bd4a43"/>
+<path d="M653,264 L698,277 L743,261 L789,272 L834,234 L880,244 L925,250 L971,262 L1016,271 L1062,249 L1107,234 L1153,216" fill="none" stroke="#7b8794" stroke-width="2"/>
+<circle cx="653" cy="264" r="3" fill="#7b8794"/>
+<circle cx="698" cy="277" r="3" fill="#7b8794"/>
+<circle cx="743" cy="261" r="3" fill="#7b8794"/>
+<circle cx="789" cy="272" r="3" fill="#7b8794"/>
+<circle cx="834" cy="234" r="3" fill="#7b8794"/>
+<circle cx="880" cy="244" r="3" fill="#7b8794"/>
+<circle cx="925" cy="250" r="3" fill="#7b8794"/>
+<circle cx="971" cy="262" r="3" fill="#7b8794"/>
+<circle cx="1016" cy="271" r="3" fill="#7b8794"/>
+<circle cx="1062" cy="249" r="3" fill="#7b8794"/>
+<circle cx="1107" cy="234" r="3" fill="#7b8794"/>
+<circle cx="1153" cy="216" r="3" fill="#7b8794"/>
+<path d="M653,272 L698,272 L743,218 L789,201 L834,247 L880,244 L925,238 L971,250 L1016,256 L1062,253 L1107,221 L1153,244" fill="none" stroke="#287e70" stroke-width="2"/>
+<circle cx="653" cy="272" r="3" fill="#287e70"/>
+<circle cx="698" cy="272" r="3" fill="#287e70"/>
+<circle cx="743" cy="218" r="3" fill="#287e70"/>
+<circle cx="789" cy="201" r="3" fill="#287e70"/>
+<circle cx="834" cy="247" r="3" fill="#287e70"/>
+<circle cx="880" cy="244" r="3" fill="#287e70"/>
+<circle cx="925" cy="238" r="3" fill="#287e70"/>
+<circle cx="971" cy="250" r="3" fill="#287e70"/>
+<circle cx="1016" cy="256" r="3" fill="#287e70"/>
+<circle cx="1062" cy="253" r="3" fill="#287e70"/>
+<circle cx="1107" cy="221" r="3" fill="#287e70"/>
+<circle cx="1153" cy="244" r="3" fill="#287e70"/>
+<text x="313" y="368" font-size="15" text-anchor="middle">Snapchat | Article versions</text>
+<line x1="63" y1="551" x2="563" y2="551" stroke="#d7dce1"/>
+<text x="55" y="555" font-size="11" text-anchor="end">0%</text>
+<line x1="63" y1="508" x2="563" y2="508" stroke="#d7dce1"/>
+<text x="55" y="512" font-size="11" text-anchor="end">25%</text>
+<line x1="63" y1="466" x2="563" y2="466" stroke="#d7dce1"/>
+<text x="55" y="470" font-size="11" text-anchor="end">50%</text>
+<line x1="63" y1="423" x2="563" y2="423" stroke="#d7dce1"/>
+<text x="55" y="427" font-size="11" text-anchor="end">75%</text>
+<line x1="63" y1="381" x2="563" y2="381" stroke="#d7dce1"/>
+<text x="55" y="385" font-size="11" text-anchor="end">100%</text>
+<text x="63" y="568" font-size="11" text-anchor="middle">01</text>
+<text x="63" y="583" font-size="10" text-anchor="middle">19</text>
+<text x="108" y="568" font-size="11" text-anchor="middle">02</text>
+<text x="108" y="583" font-size="10" text-anchor="middle">117</text>
+<text x="153" y="568" font-size="11" text-anchor="middle">03</text>
+<text x="153" y="583" font-size="10" text-anchor="middle">47</text>
+<text x="199" y="568" font-size="11" text-anchor="middle">04</text>
+<text x="199" y="583" font-size="10" text-anchor="middle">23</text>
+<text x="244" y="568" font-size="11" text-anchor="middle">05</text>
+<text x="244" y="583" font-size="10" text-anchor="middle">8</text>
+<text x="290" y="568" font-size="11" text-anchor="middle">06</text>
+<text x="290" y="583" font-size="10" text-anchor="middle">4</text>
+<text x="335" y="568" font-size="11" text-anchor="middle">07</text>
+<text x="335" y="583" font-size="10" text-anchor="middle">13</text>
+<text x="381" y="568" font-size="11" text-anchor="middle">08</text>
+<text x="381" y="583" font-size="10" text-anchor="middle">9</text>
+<text x="426" y="568" font-size="11" text-anchor="middle">09</text>
+<text x="426" y="583" font-size="10" text-anchor="middle">40</text>
+<text x="472" y="568" font-size="11" text-anchor="middle">10</text>
+<text x="472" y="583" font-size="10" text-anchor="middle">25</text>
+<text x="517" y="568" font-size="11" text-anchor="middle">11</text>
+<text x="517" y="583" font-size="10" text-anchor="middle">33</text>
+<text x="563" y="568" font-size="11" text-anchor="middle">12</text>
+<text x="563" y="583" font-size="10" text-anchor="middle">3</text>
+<text x="55" y="583" font-size="10" text-anchor="end">n:</text>
+<path d="M63,399 L108,386 L153,385 L199,404 L244,445 L290,424 L335,395 L381,457 L426,509 L472,449 L517,515 L563,381" fill="none" stroke="#bd4a43" stroke-width="2"/>
+<circle cx="63" cy="399" r="3" fill="#bd4a43"/>
+<circle cx="108" cy="386" r="3" fill="#bd4a43"/>
+<circle cx="153" cy="385" r="3" fill="#bd4a43"/>
+<circle cx="199" cy="404" r="3" fill="#bd4a43"/>
+<circle cx="244" cy="445" r="3" fill="#bd4a43"/>
+<circle cx="290" cy="424" r="3" fill="#bd4a43"/>
+<circle cx="335" cy="395" r="3" fill="#bd4a43"/>
+<circle cx="381" cy="457" r="3" fill="#bd4a43"/>
+<circle cx="426" cy="509" r="3" fill="#bd4a43"/>
+<circle cx="472" cy="449" r="3" fill="#bd4a43"/>
+<circle cx="517" cy="515" r="3" fill="#bd4a43"/>
+<circle cx="563" cy="381" r="3" fill="#bd4a43"/>
+<path d="M63,534 L108,547 L153,548 L199,529 L244,488 L290,509 L335,538 L381,476 L426,424 L472,483 L517,418 L563,551" fill="none" stroke="#7b8794" stroke-width="2"/>
+<circle cx="63" cy="534" r="3" fill="#7b8794"/>
+<circle cx="108" cy="547" r="3" fill="#7b8794"/>
+<circle cx="153" cy="548" r="3" fill="#7b8794"/>
+<circle cx="199" cy="529" r="3" fill="#7b8794"/>
+<circle cx="244" cy="488" r="3" fill="#7b8794"/>
+<circle cx="290" cy="509" r="3" fill="#7b8794"/>
+<circle cx="335" cy="538" r="3" fill="#7b8794"/>
+<circle cx="381" cy="476" r="3" fill="#7b8794"/>
+<circle cx="426" cy="424" r="3" fill="#7b8794"/>
+<circle cx="472" cy="483" r="3" fill="#7b8794"/>
+<circle cx="517" cy="418" r="3" fill="#7b8794"/>
+<circle cx="563" cy="551" r="3" fill="#7b8794"/>
+<path d="M63,551 L108,551 L153,551 L199,551 L244,551 L290,551 L335,551 L381,551 L426,551 L472,551 L517,551 L563,551" fill="none" stroke="#287e70" stroke-width="2"/>
+<circle cx="63" cy="551" r="3" fill="#287e70"/>
+<circle cx="108" cy="551" r="3" fill="#287e70"/>
+<circle cx="153" cy="551" r="3" fill="#287e70"/>
+<circle cx="199" cy="551" r="3" fill="#287e70"/>
+<circle cx="244" cy="551" r="3" fill="#287e70"/>
+<circle cx="290" cy="551" r="3" fill="#287e70"/>
+<circle cx="335" cy="551" r="3" fill="#287e70"/>
+<circle cx="381" cy="551" r="3" fill="#287e70"/>
+<circle cx="426" cy="551" r="3" fill="#287e70"/>
+<circle cx="472" cy="551" r="3" fill="#287e70"/>
+<circle cx="517" cy="551" r="3" fill="#287e70"/>
+<circle cx="563" cy="551" r="3" fill="#287e70"/>
+<text x="903" y="368" font-size="15" text-anchor="middle">Snapchat | Earliest stories</text>
+<line x1="653" y1="551" x2="1153" y2="551" stroke="#d7dce1"/>
+<text x="645" y="555" font-size="11" text-anchor="end">0%</text>
+<line x1="653" y1="508" x2="1153" y2="508" stroke="#d7dce1"/>
+<text x="645" y="512" font-size="11" text-anchor="end">25%</text>
+<line x1="653" y1="466" x2="1153" y2="466" stroke="#d7dce1"/>
+<text x="645" y="470" font-size="11" text-anchor="end">50%</text>
+<line x1="653" y1="423" x2="1153" y2="423" stroke="#d7dce1"/>
+<text x="645" y="427" font-size="11" text-anchor="end">75%</text>
+<line x1="653" y1="381" x2="1153" y2="381" stroke="#d7dce1"/>
+<text x="645" y="385" font-size="11" text-anchor="end">100%</text>
+<text x="653" y="568" font-size="11" text-anchor="middle">01</text>
+<text x="653" y="583" font-size="10" text-anchor="middle">14</text>
+<text x="698" y="568" font-size="11" text-anchor="middle">02</text>
+<text x="698" y="583" font-size="10" text-anchor="middle">62</text>
+<text x="743" y="568" font-size="11" text-anchor="middle">03</text>
+<text x="743" y="583" font-size="10" text-anchor="middle">30</text>
+<text x="789" y="568" font-size="11" text-anchor="middle">04</text>
+<text x="789" y="583" font-size="10" text-anchor="middle">17</text>
+<text x="834" y="568" font-size="11" text-anchor="middle">05</text>
+<text x="834" y="583" font-size="10" text-anchor="middle">7</text>
+<text x="880" y="568" font-size="11" text-anchor="middle">06</text>
+<text x="880" y="583" font-size="10" text-anchor="middle">4</text>
+<text x="925" y="568" font-size="11" text-anchor="middle">07</text>
+<text x="925" y="583" font-size="10" text-anchor="middle">12</text>
+<text x="971" y="568" font-size="11" text-anchor="middle">08</text>
+<text x="971" y="583" font-size="10" text-anchor="middle">2</text>
+<text x="1016" y="568" font-size="11" text-anchor="middle">09</text>
+<text x="1016" y="583" font-size="10" text-anchor="middle">13</text>
+<text x="1062" y="568" font-size="11" text-anchor="middle">10</text>
+<text x="1062" y="583" font-size="10" text-anchor="middle">16</text>
+<text x="1107" y="568" font-size="11" text-anchor="middle">11</text>
+<text x="1107" y="583" font-size="10" text-anchor="middle">16</text>
+<text x="1153" y="568" font-size="11" text-anchor="middle">12</text>
+<text x="1153" y="583" font-size="10" text-anchor="middle">2</text>
+<text x="645" y="583" font-size="10" text-anchor="end">n:</text>
+<path d="M653,406 L698,387 L743,387 L789,411 L834,430 L880,424 L925,396 L971,466 L1016,486 L1062,424 L1107,477 L1153,381" fill="none" stroke="#bd4a43" stroke-width="2"/>
+<circle cx="653" cy="406" r="3" fill="#bd4a43"/>
+<circle cx="698" cy="387" r="3" fill="#bd4a43"/>
+<circle cx="743" cy="387" r="3" fill="#bd4a43"/>
+<circle cx="789" cy="411" r="3" fill="#bd4a43"/>
+<circle cx="834" cy="430" r="3" fill="#bd4a43"/>
+<circle cx="880" cy="424" r="3" fill="#bd4a43"/>
+<circle cx="925" cy="396" r="3" fill="#bd4a43"/>
+<circle cx="971" cy="466" r="3" fill="#bd4a43"/>
+<circle cx="1016" cy="486" r="3" fill="#bd4a43"/>
+<circle cx="1062" cy="424" r="3" fill="#bd4a43"/>
+<circle cx="1107" cy="477" r="3" fill="#bd4a43"/>
+<circle cx="1153" cy="381" r="3" fill="#bd4a43"/>
+<path d="M653,527 L698,546 L743,546 L789,521 L834,503 L880,509 L925,537 L971,466 L1016,447 L1062,509 L1107,456 L1153,551" fill="none" stroke="#7b8794" stroke-width="2"/>
+<circle cx="653" cy="527" r="3" fill="#7b8794"/>
+<circle cx="698" cy="546" r="3" fill="#7b8794"/>
+<circle cx="743" cy="546" r="3" fill="#7b8794"/>
+<circle cx="789" cy="521" r="3" fill="#7b8794"/>
+<circle cx="834" cy="503" r="3" fill="#7b8794"/>
+<circle cx="880" cy="509" r="3" fill="#7b8794"/>
+<circle cx="925" cy="537" r="3" fill="#7b8794"/>
+<circle cx="971" cy="466" r="3" fill="#7b8794"/>
+<circle cx="1016" cy="447" r="3" fill="#7b8794"/>
+<circle cx="1062" cy="509" r="3" fill="#7b8794"/>
+<circle cx="1107" cy="456" r="3" fill="#7b8794"/>
+<circle cx="1153" cy="551" r="3" fill="#7b8794"/>
+<path d="M653,551 L698,551 L743,551 L789,551 L834,551 L880,551 L925,551 L971,551 L1016,551 L1062,551 L1107,551 L1153,551" fill="none" stroke="#287e70" stroke-width="2"/>
+<circle cx="653" cy="551" r="3" fill="#287e70"/>
+<circle cx="698" cy="551" r="3" fill="#287e70"/>
+<circle cx="743" cy="551" r="3" fill="#287e70"/>
+<circle cx="789" cy="551" r="3" fill="#287e70"/>
+<circle cx="834" cy="551" r="3" fill="#287e70"/>
+<circle cx="880" cy="551" r="3" fill="#287e70"/>
+<circle cx="925" cy="551" r="3" fill="#287e70"/>
+<circle cx="971" cy="551" r="3" fill="#287e70"/>
+<circle cx="1016" cy="551" r="3" fill="#287e70"/>
+<circle cx="1062" cy="551" r="3" fill="#287e70"/>
+<circle cx="1107" cy="551" r="3" fill="#287e70"/>
+<circle cx="1153" cy="551" r="3" fill="#287e70"/>
+<text x="600" y="650" font-size="12" text-anchor="middle">n = dated articles or stories in each period; n &lt; 10 warrants caution. Empty bins have no plotted proportion.</text>
+</g>
+</svg>
