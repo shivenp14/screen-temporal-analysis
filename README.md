@@ -98,3 +98,36 @@ The source repository supplies two original news JSONL files and four CSV files 
 ## Topic exploration
 
 The released SCREEN CSVs do not include topic labels, so the current topic results are exploratory. Run `python -m src.topics.baseline` for training-only TF-IDF/NMF analysis and `python -m src.topics.prepare_pilot` for the local review packet. Use the same `--run-dir` as preprocessing if you set one. The packet contains 40 training articles and six separate practice articles. Enter one reviewer name per sheet. If you already filled out a sheet from the old template, add a `reviewer` column with that name before scoring it.
+
+## Story-level temporal sensitivity analysis
+
+Compare the original exact-text-deduplicated article-version analysis with
+one dated representative per (platform, duplicate_group). Select the earliest
+publication date and break ties by doc_id **before** grouping into months or
+quarters. Use all accepted intermediate records, including review_reserved;
+retain the representative's source label (Mixed mapped to Neutral).
+A story that appears on both platforms can count once on each.
+
+After preprocessing, run both temporal analyses using the same run directory:
+
+```sh
+python -m src.analysis.temporal --run-dir "$run_dir"
+python -m src.analysis.story_trends --run-dir "$run_dir"
+```
+
+The comparison CSVs contain both counts, denominators, proportions,
+small-bin flags (n < 10), and the story minus article difference in percentage
+points. The SVGs show both methods side by side, with denominators below each
+period. Empty bins have undefined proportions, not zero.
+
+The saved comparison outputs can also be regenerated without article bodies
+from the public split manifest (use a new, empty output folder):
+
+```sh
+python -m src.analysis.story_trends --manifest results/story_level/data/split_manifest.csv --output /tmp/screen-story-trends
+```
+
+See [the saved comparison](results/story_level/temporal/README.md) for
+findings and limitations. The original results in `results/temporal/` remain
+unchanged.
+
