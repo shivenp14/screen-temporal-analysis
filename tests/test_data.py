@@ -1,5 +1,5 @@
 import unittest
-from src.data.preprocess import duplicate_groups, parse_date, assign_splits
+from src.data.preprocess import assign_splits, cross_platform_conflicts, duplicate_groups, parse_date
 from src.analysis.temporal import summarize
 
 
@@ -21,6 +21,31 @@ class DataTests(unittest.TestCase):
         copy[80:85] = [f"replacement{i}" for i in range(5)]
         groups, _ = duplicate_groups({"original": " ".join(original), "copy": " ".join(copy)})
         self.assertEqual(groups["original"], groups["copy"])
+
+    def test_long_excerpt_groups_with_full_body_but_short_quote_does_not(self):
+        excerpt = " ".join(f"word{i}" for i in range(120))
+        full_body = excerpt + " " + " ".join(f"extra{i}" for i in range(100))
+        groups, _ = duplicate_groups({
+            "excerpt": excerpt,
+            "full": full_body,
+            "quote": " ".join(excerpt.split()[:20]),
+        })
+        self.assertEqual(groups["excerpt"], groups["full"])
+        self.assertNotEqual(groups["quote"], groups["full"])
+
+    def test_exact_text_with_different_platform_stances_is_flagged(self):
+        youtube = {
+            "doc_id": "youtube", "platform": "youtube", "stance_4class": "Negative",
+            "text_sha256": "same", "duplicate_group": "story",
+        }
+        snapchat = {
+            **youtube, "doc_id": "snapchat", "platform": "snapchat", "stance_4class": "Neutral",
+        }
+        related = {**youtube, "doc_id": "related", "text_sha256": "different"}
+        conflicts = cross_platform_conflicts([youtube, snapchat, related])
+        self.assertEqual([conflict["story_group"] for conflict in conflicts], ["story"])
+        self.assertEqual([row["stance_4class"] for row in conflicts[0]["records"]],
+                         ["Negative", "Neutral"])
 
     def test_group_reservation_and_partition_exclusivity(self):
         rows = [{"duplicate_group": f"{label}-{i}", "sentiment_3class": label}

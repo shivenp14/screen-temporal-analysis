@@ -39,6 +39,39 @@ the [release audit](results/metrics/release_audit.json) before constructing trai
 
 The sentiment baseline and temporal summaries are available under `results/`. Human review, live LLM evaluation, and supervised topic scores remain pending. Run the project checks with `python -m unittest discover -s tests -v`.
 
+## Story-level sentiment evaluation
+
+The [updated split and audit](results/story_level/data/preprocessing.json) and
+[sentiment results](results/story_level/sentiment/metrics.json) are stored alongside the
+midterm outputs. Compare article bodies using five-word sequences. Group a pair at
+0.85 Jaccard similarity or when at least 90% of the shorter body's sequences occur in
+the longer body, with at least 100 shared sequences for the containment rule. Connected
+articles stay in one split. The audit lists the story group for each diagnostic article
+and the original labels for each cross-platform conflict.
+
+The three exact-text conflicts cover the same EU inquiry into recommendation
+algorithms. In each pair, the source labels Snapchat Neutral and YouTube Negative,
+while the article discusses the platforms together. Keep the source labels and reserve
+the affected story groups from training, validation, and test, along with groups
+linked to the diagnostic packet. This leaves the records available for review and
+descriptive analysis. The updated scores measure agreement with intermediate source
+labels on a different split. Use the two midterm overlap examples as checks on grouping
+and keep the replacement test set out of model selection.
+
+To reproduce the comparison after obtaining the pinned dataset, use fresh output paths.
+The following commands keep the saved outputs available for comparison.
+
+```sh
+run_dir=$(mktemp -d)
+python -m src.data.preprocess --output "$run_dir/articles" --public "$run_dir/data"
+python -m src.sentiment.baseline \
+  --dataset "$run_dir/articles/articles.jsonl" \
+  --manifest "$run_dir/data/split_manifest.csv" \
+  --preprocessing "$run_dir/data/preprocessing.json" \
+  --output "$run_dir/sentiment" \
+  --model "$run_dir/tfidf_logreg.joblib"
+```
+
 ## Team members
 
 - Collin Vo
