@@ -68,6 +68,13 @@ negative share shrank from 55.7 to
 33.4 percentage points."
 
 The committed tables and figures were computed directly from PR #5's revised
-manifest using an independent implementation of the counting rules. Original
-article-level counts were cross-checked. Fresh Python execution and tests remain
-pending as part of #7.
+manifest using an independent implementation of the counting rules. All 96 original
+article-level counts and denominators were cross-checked. For PR #8 verification,
+the exact committed Python analysis, dependency module, and five new tests were
+copied into a local environment and their Git blob hashes verified. All five tests
+passed. Both the CSV and JSONL CLI paths were executed on a lossless projection of
+the 758 manifest records (article IDs replaced by their sorted ranks and group IDs
+by unique codes; dates, labels, platforms, and split membership preserved). All
+four regenerated CSV/SVG files matched the committed Git blob hashes exactly.
+The full pinned-dependency fresh-checkout pipeline and submission packaging
+remain the responsibility of issue #7.
