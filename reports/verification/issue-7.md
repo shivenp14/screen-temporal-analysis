@@ -2,6 +2,11 @@
 
 Verified for Collin Vo on December 13, 2026 (America/New_York).
 
+**Presentation follow-up:** Collin subsequently requested a read-only slide/results
+check and deferred report writing and final packaging until after the presentation.
+See [the slide audit](slide-audit.md): the live deck's main metrics match, but slides
+5–9 still contain stale captions or notes. No report or slide edits were made.
+
 **Status: computational verification completed; final submission blocked by the
 unfinished report.** The existing midterm report is preserved unchanged at Collin's
 request. Slides and presentation work are excluded per Collin's clarification.
