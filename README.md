@@ -1,5 +1,55 @@
 # SCREEN Temporal Analysis
 
+## Submission verification (December 13, 2026)
+
+**Submission candidate, not final:** the existing report at
+`reports/midterm/report.md` is unfinished and still describes the midterm state.
+It is preserved for the team to complete. Do not submit it as a verified final report.
+See [the verification findings](reports/verification/issue-7.md) for corrected results,
+remaining checks, and the CPU-dependent reproduction finding.
+
+For the complete tested pipeline, install Python 3.12 and Git, create/activate a
+virtual environment as below, and install `requirements.txt`. The optional
+`requirements-verification.txt` records the full dependency versions used for
+this verification (including transitive dependencies).
+
+From the project root, after acquiring the pinned dataset below, run:
+
+```sh
+python scripts/verify_submission.py --run-dir data/processed/screen/verified
+```
+
+This command runs all tests, preprocessing, both sentiment baselines, article and
+story temporal tables/plots, topic exploration, and the blank topic pilot packet.
+It compares outputs with the committed story-level results and exits nonzero on
+a mismatch. Use a new empty run directory for each run. Logs and `verification.json`
+are written inside that directory. It does not overwrite committed references.
+
+The submission ZIP includes `data/raw/screen-source.bundle`; the script restores
+the dataset clone from that local bundle automatically when the clone is absent,
+then checks out the pinned commit. No dataset download is required. Python
+dependency installation still requires an available package index or local wheels.
+To restore the data manually:
+
+```sh
+git clone data/raw/screen-source.bundle data/raw/screen-source
+git -C data/raw/screen-source checkout 246d3d365d5898f6fdf5240264215e49b082d743
+```
+
+**Reproduction setting:** the wrapper sets `NPY_DISABLE_CPU_FEATURES=X86_V3`
+before importing NumPy in each pipeline process. On the verified Windows machine,
+default CPU optimizations changed one text-only test prediction despite identical
+data and package versions. Disabling this optional feature reproduced all committed
+validation/test metrics. For manual pipeline commands, set this environment variable
+first (`export NPY_DISABLE_CPU_FEATURES=X86_V3` in Bash, or
+`$env:NPY_DISABLE_CPU_FEATURES = "X86_V3"` in PowerShell).
+This is an execution setting, not a model hyperparameter change.
+
+Raw dataset and review-manifest hashes can differ on Windows due to CRLF line
+endings. The verification checks their LF-normalized hashes against the committed
+references while the pipeline continues to validate its own exact artifact hashes.
+Split manifest records, metrics, and temporal counts must still match.
+
 A CS 584 Natural Language Processing project at Stevens Institute of Technology exploring how news coverage of video-based social media and youth mental health evolves over time.
 
 ## Overview
